@@ -1,0 +1,110 @@
+import { useCallback, useEffect, useState } from 'react'
+import { api, getToken, setToken } from './api'
+import Categories from './Categories.jsx'
+import ProductEditor from './ProductEditor.jsx'
+
+function Login({ onDone }) {
+  const [value, setValue] = useState('')
+  const [error, setError] = useState('')
+  const submit = async (e) => {
+    e.preventDefault()
+    try {
+      await api('/auth/check', { method: 'POST', token: value })
+      setToken(value)
+      onDone()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+  return (
+    <form className="login" onSubmit={submit}>
+      <h1>لوحة التحكم</h1>
+      <label>
+        كلمة السر
+        <input type="password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus />
+      </label>
+      {error && <p className="error">{error}</p>}
+      <button className="btn primary">دخول</button>
+    </form>
+  )
+}
+
+export default function App() {
+  const [authed, setAuthed] = useState(!!getToken())
+  const [cats, setCats] = useState([])
+  const [products, setProducts] = useState([])
+  const [selected, setSelected] = useState(null) // product id | 'new' | null
+  const [filter, setFilter] = useState('')
+  const [error, setError] = useState('')
+
+  const reload = useCallback(async () => {
+    try {
+      const [c, p] = await Promise.all([api('/categories'), api('/products')])
+      setCats(c)
+      setProducts(p)
+    } catch (e) {
+      setError(e.message)
+    }
+  }, [])
+
+  useEffect(() => { if (authed) reload() }, [authed, reload])
+
+  if (!authed) return <Login onDone={() => setAuthed(true)} />
+
+  const onAuthError = (e) => {
+    if (e.status === 401) { setToken(''); setAuthed(false) }
+  }
+
+  const visible = filter ? products.filter((p) => p.category?._id === filter) : products
+
+  return (
+    <div className="shell">
+      <aside className="rail">
+        <div className="brand">
+          <b>تشريح التكلفة</b>
+          <button className="link" onClick={() => { setToken(''); setAuthed(false) }}>خروج</button>
+        </div>
+
+        <Categories cats={cats} filter={filter} setFilter={setFilter} reload={reload} onAuthError={onAuthError} />
+
+        <div className="rail-head">
+          <h2>المنتجات</h2>
+          <button className="btn small" onClick={() => setSelected('new')}>منتج جديد</button>
+        </div>
+        <ul className="plist">
+          {visible.map((p) => (
+            <li key={p._id}>
+              <button className={selected === p._id ? 'active' : ''} onClick={() => setSelected(p._id)}>
+                <span>{p.name}</span>
+                <small>{p.category?.name}</small>
+              </button>
+            </li>
+          ))}
+          {!visible.length && <li className="muted empty">مفيش منتجات هنا. أضف منتج جديد.</li>}
+        </ul>
+      </aside>
+
+      <main className="main">
+        {error && <p className="error">{error}</p>}
+        {selected ? (
+          <ProductEditor
+            key={selected}
+            id={selected === 'new' ? null : selected}
+            cats={cats}
+            products={products}
+            onSaved={(p) => { reload(); setSelected(p._id) }}
+            onDeleted={() => { reload(); setSelected(null) }}
+            onAuthError={onAuthError}
+          />
+        ) : (
+          <div className="placeholder">
+            <h1>اختار منتج من القائمة عشان تعدّل شجرته</h1>
+            <p className="muted">
+              كل منتج بيتكون من مدخلات مباشرة مجموع نسبها 100%. المدخل ممكن يكون منتج تاني (بيتفرع بشجرته)، أو عمالة، أو طاقة.
+            </p>
+          </div>
+        )}
+      </main>
+    </div>
+  )
+}
