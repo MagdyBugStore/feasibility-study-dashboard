@@ -30,4 +30,5 @@ export const END_REASONS = {
   labor: 'أجر عمالة',
   energy: 'طاقة',
   profit: 'هامش ربح',
+  rent: 'إيجار',
 }
