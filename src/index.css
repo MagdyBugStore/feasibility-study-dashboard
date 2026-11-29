@@ -147,3 +147,29 @@ input:focus, select:focus, textarea:focus { border-color: var(--product); outlin
   .tmeta, .tdetails { padding-inline-start: 0; }
   .tdetails { grid-template-columns: 1fr 1fr; }
 }
+
+/* Visits page */
+.visits { max-width: 1100px; }
+.v-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.v-card { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--k); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.v-card b { font: 700 32px var(--display); color: var(--k); }
+.v-card small { color: var(--ink-2); }
+.k-human { --k: var(--product); }
+.k-ai { --k: #8a4fb0; }
+.k-search { --k: var(--labor); }
+.k-bot { --k: var(--ink-2); }
+.v-chart { display: flex; align-items: flex-end; gap: 2px; height: 180px; padding-top: 6px; }
+.v-day { flex: 1; height: 100%; display: flex; align-items: flex-end; min-width: 3px; }
+.v-stack { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 2px 2px 0 0; overflow: hidden; min-height: 0; }
+.v-stack i, .v-legend i { display: block; background: var(--k); }
+.v-stack i { min-height: 1px; }
+.v-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.v-legend { list-style: none; display: flex; gap: 16px; padding: 0; margin: 10px 0 0; font-size: 13px; }
+.v-legend li { display: flex; align-items: center; gap: 6px; }
+.v-legend i { width: 12px; height: 12px; border-radius: 2px; }
+.v-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.v-table th { text-align: start; font-weight: 500; color: var(--ink-2); font-size: 12.5px; padding: 4px 6px; }
+.v-table td { padding: 5px 6px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.v-tag { font-size: 12px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--k); color: var(--k); white-space: nowrap; }
+.v-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .v-cards { grid-template-columns: 1fr 1fr; } .v-two { grid-template-columns: 1fr; } }

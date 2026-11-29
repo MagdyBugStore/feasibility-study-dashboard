@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api, getToken, setToken } from './api'
 import Categories from './Categories.jsx'
 import ProductEditor from './ProductEditor.jsx'
+import Visits from './Visits.jsx'
 
 function Login({ onDone }) {
   const [value, setValue] = useState('')
@@ -64,6 +65,7 @@ export default function App() {
       <aside className="rail">
         <div className="brand">
           <b>توزيع سعر المنتج</b>
+          <button className={`btn small ${selected === 'visits' ? 'primary' : ''}`} onClick={() => setSelected('visits')}>الزيارات</button>
           <button className="link" onClick={() => { setToken(''); setAuthed(false) }}>خروج</button>
         </div>
 
@@ -95,7 +97,9 @@ export default function App() {
 
       <main className="main">
         {error && <p className="error">{error}</p>}
-        {selected ? (
+        {selected === 'visits' ? (
+          <Visits onAuthError={onAuthError} />
+        ) : selected ? (
           <ProductEditor
             key={selected}
             id={selected === 'new' ? null : selected}
