@@ -10,8 +10,9 @@ function Login({ onDone }) {
   const submit = async (e) => {
     e.preventDefault()
     try {
-      await api('/auth/check', { method: 'POST', token: value })
-      setToken(value)
+      // The password gets a 30-day session token; the password itself is never stored.
+      const { token } = await api('/auth/login', { method: 'POST', body: { password: value }, token: '' })
+      setToken(token)
       onDone()
     } catch (err) {
       setError(err.message)
