@@ -25,10 +25,9 @@ export const WEB_URL = import.meta.env.VITE_WEB_URL || 'https://feasibility.zad-
 export const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d
 export const fmt = (n) => `${round(n, 2)}%`
 
-// Stored reasons only. «مشتّت» (< 1% of the parent), «له تفصيل منفصل» and «لسه محتاج تفصيل» are computed.
+// Stored reasons only (profit is labor: «عائد صاحب العمل»). «مشتّت» (< 1% of the parent), «له تفصيل منفصل» and «لسه محتاج تفصيل» are computed.
 export const END_REASONS = {
   labor: 'أجر عمالة',
   energy: 'طاقة',
-  profit: 'هامش ربح',
   rent: 'إهلاك',
 }
