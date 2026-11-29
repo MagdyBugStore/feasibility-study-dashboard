@@ -3,6 +3,7 @@ import { api, getToken, setToken } from './api'
 import Categories from './Categories.jsx'
 import ProductEditor from './ProductEditor.jsx'
 import Visits from './Visits.jsx'
+import SearchPerf from './SearchPerf.jsx'
 
 function Login({ onDone }) {
   const [value, setValue] = useState('')
@@ -67,6 +68,7 @@ export default function App() {
         <div className="brand">
           <b>توزيع سعر المنتج</b>
           <button className={`btn small ${selected === 'visits' ? 'primary' : ''}`} onClick={() => setSelected('visits')}>الزيارات</button>
+          <button className={`btn small ${selected === 'search' ? 'primary' : ''}`} onClick={() => setSelected('search')}>أداء البحث</button>
           <button className="link" onClick={() => { setToken(''); setAuthed(false) }}>خروج</button>
         </div>
 
@@ -100,6 +102,8 @@ export default function App() {
         {error && <p className="error">{error}</p>}
         {selected === 'visits' ? (
           <Visits onAuthError={onAuthError} />
+        ) : selected === 'search' ? (
+          <SearchPerf onAuthError={onAuthError} />
         ) : selected ? (
           <ProductEditor
             key={selected}

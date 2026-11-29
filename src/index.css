@@ -173,3 +173,17 @@ input:focus, select:focus, textarea:focus { border-color: var(--product); outlin
 .v-tag { font-size: 12px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--k); color: var(--k); white-space: nowrap; }
 .v-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
 @media (max-width: 820px) { .v-cards { grid-template-columns: 1fr 1fr; } .v-two { grid-template-columns: 1fr; } }
+
+/* Search performance page (reuses the visits styles) */
+.search-perf .v-card { --k: var(--labor); }
+.search-perf .v-two { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+.search-perf h3 { font: 700 16px var(--display); margin: 0 0 6px; }
+.sp-source, .sp-setup { margin-top: 18px; }
+.sp-setup ol { margin: 6px 0 0; padding-inline-start: 22px; line-height: 1.9; font-size: 14px; }
+.sp-setup code { font-size: 12.5px; background: var(--paper); padding: 1px 5px; border-radius: 4px; }
+.sp-meta { display: flex; flex-direction: column; gap: 4px; font-size: 14px; margin-bottom: 12px; }
+.sp-sitemap + .sp-sitemap::before { content: ' · '; }
+.sp-daily { margin-bottom: 8px; }
+.sp-daily .v-chart { height: 110px; }
+.search-perf .small { font-size: 12.5px; margin: 0 0 6px; }
+.search-perf .v-table td:first-child { word-break: break-word; }
