@@ -219,8 +219,8 @@ export default function ProductEditor({ id, cats, products, onSaved, onDeleted, 
       </header>
       {form.reviewStatus === 'pending' && (
         <p className="review-note">
-          مقترح من زائر عن طريق الـ API العام، ولسه مش ظاهر في الموقع. راجع الشجرة والمصادر، وبعدين «نشر» علشان يظهر،
-          أو «حذف المنتج» لو مش مناسب.
+          مضاف من زائر عن طريق الـ API العام، وظاهر في الموقع بعلامة «لسه ما اتراجعش». راجع الشجرة والمصادر،
+          وبعدين «نشر» للموافقة، أو «حذف المنتج» لو مش مناسب.
         </p>
       )}
       {msg && <p className={msg.ok ? 'ok' : 'error'}>{msg.text}</p>}
