@@ -82,18 +82,35 @@ input:focus, select:focus, textarea:focus { border-color: var(--product); outlin
 .sum.good { color: var(--product); }
 .sum.bad { color: var(--other); }
 
-.comps { width: 100%; border-collapse: collapse; }
-.comps th { text-align: start; font-size: 13px; font-weight: 500; color: var(--ink-2); padding: 4px 6px; }
-.comps td { padding: 4px 6px; border-top: 1px solid var(--line); }
-.comps td:first-child { width: 160px; border-inline-start: 4px solid var(--product); }
-.comps tr.k-labor td:first-child { border-inline-start-color: var(--labor); }
-.comps tr.k-energy td:first-child { border-inline-start-color: var(--energy); }
-.comps tr.k-other td:first-child { border-inline-start-color: var(--other); }
-.comps td:nth-child(3) { width: 170px; }
-.comps td:last-child { width: 50px; }
+.fields .check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.fields .check input, .tdetails .check input { width: auto; }
+
+.tree-cols { display: flex; justify-content: flex-end; gap: 28px; font-size: 12px; color: var(--ink-2); padding-inline-end: 230px; }
+.tree-edit, .tree-edit ul { list-style: none; margin: 0; padding: 0; }
+.tree-edit ul { margin-inline-start: 18px; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
+.tnode { padding: 4px 0; border-top: 1px dashed var(--line); }
+.tnode.drop { outline: 2px dashed var(--product); outline-offset: 2px; }
+.trow { display: grid; grid-template-columns: 18px 24px 64px minmax(120px, 1.3fr) minmax(110px, 1fr) 92px 64px auto; gap: 6px; align-items: center; }
+.handle { cursor: grab; color: var(--ink-2); user-select: none; text-align: center; }
+.toggle { width: 22px; height: 22px; border: 1.5px solid var(--product); color: var(--product); background: transparent; border-radius: 50%; cursor: pointer; padding: 0; line-height: 1; }
+.toggle-pad { width: 22px; }
+.level { font-size: 11px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; text-align: center; white-space: nowrap; }
+.depth-0 > .trow .level { color: var(--product); border-color: var(--product); font-weight: 600; }
+.depth-0 > .trow .n-name { font-weight: 600; }
+.of-total { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; }
+.row-actions { display: flex; gap: 8px; white-space: nowrap; }
 .pct { display: flex; align-items: center; gap: 4px; }
-.pct input { width: 90px; }
-.pct em { font-size: 12px; font-style: normal; color: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; }
+.pct input { width: 70px; }
+.tmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-inline-start: 112px; font-size: 12px; }
+.tmeta:empty { display: none; }
+.chip { border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; color: var(--ink-2); }
+.chip.est { border-color: var(--energy); color: var(--energy); }
+.warn { color: var(--energy); }
+.warn.bad { color: var(--other); font-weight: 600; }
+.tdetails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 6px 0 6px 0; padding: 10px; padding-inline-start: 112px; background: var(--paper); border-radius: 4px; font-size: 13px; }
+.tdetails label { display: flex; flex-direction: column; gap: 2px; }
+.tdetails .check { flex-direction: row; align-items: center; gap: 6px; }
+.tdetails .wide { grid-column: 1 / -1; }
 .add-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .hint { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
 
@@ -108,8 +125,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--product); outlin
   .plist { max-height: 240px; }
   .main { padding: 20px 16px 60px; }
   .fields { grid-template-columns: 1fr; }
-  .comps, .comps tbody, .comps tr, .comps td { display: block; width: 100% !important; }
-  .comps thead { display: none; }
-  .comps tr { border-top: 1px solid var(--line); padding: 6px 0; }
-  .comps td { border: 0; }
+  .trow { grid-template-columns: 18px 24px 1fr 1fr; }
+  .trow .level { display: none; }
+  .row-actions { grid-column: 1 / -1; flex-wrap: wrap; }
+  .tree-cols { display: none; }
+  .tmeta, .tdetails { padding-inline-start: 0; }
+  .tdetails { grid-template-columns: 1fr 1fr; }
 }

@@ -61,7 +61,7 @@ export default function App() {
     <div className="shell">
       <aside className="rail">
         <div className="brand">
-          <b>تشريح التكلفة</b>
+          <b>توزيع سعر المنتج</b>
           <button className="link" onClick={() => { setToken(''); setAuthed(false) }}>خروج</button>
         </div>
 
@@ -76,7 +76,7 @@ export default function App() {
             <li key={p._id}>
               <button className={selected === p._id ? 'active' : ''} onClick={() => setSelected(p._id)}>
                 <span>{p.name}</span>
-                <small>{p.category?.name}</small>
+                <small>{p.status === 'published' ? (p.incomplete ? 'غير مكتمل' : 'منشور') : 'مسودة'}</small>
               </button>
             </li>
           ))}
@@ -98,9 +98,10 @@ export default function App() {
           />
         ) : (
           <div className="placeholder">
-            <h1>اختار منتج من القائمة عشان تعدّل شجرته</h1>
+            <h1>اختار منتج من القائمة عشان تعدّل توزيع سعره</h1>
             <p className="muted">
-              كل منتج بيتكون من مدخلات مباشرة مجموع نسبها 100%. المدخل ممكن يكون منتج تاني (بيتفرع بشجرته)، أو عمالة، أو طاقة.
+              سعر المنتج كله 100%، متقسم على مراحل (إنتاج الخام، تصنيع، نقل، تعبئة، تسويق، هامش ربح)، وكل مرحلة على
+              مجموعات، وتحتها البنود الدقيقة بمواصفتها. نسب بس، من غير أسعار.
             </p>
           </div>
         )}

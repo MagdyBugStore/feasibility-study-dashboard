@@ -20,9 +20,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
   return data
 }
 
-export const KINDS = {
-  product: 'منتج (يتفرع)',
-  labor: 'عمالة',
-  energy: 'طاقة',
-  other: 'مدخل آخر',
-}
+export const WEB_URL = import.meta.env.VITE_WEB_URL || 'https://feasibility.zad-shipping.com'
+
+export const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d
+export const fmt = (n) => `${round(n, 2)}%`
