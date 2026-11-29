@@ -95,6 +95,13 @@ function NodeEditor({ node, path, depth, parentTotal, products, selfId, ops, dra
             </select>
           </label>
         )}
+        {!hasKids && node.endReason === 'rent' && (
+          <label className="reason-pick">
+            الإهلاك على
+            <input type="number" min="0" max="100" step="1" style={{ width: 64 }} value={node.lifeYears ?? ''} onChange={(e) => set({ lifeYears: e.target.value })} />
+            سنة (فاضي = بقيمة الإيجار)
+          </label>
+        )}
         {node.estimate && <span className="chip est">تقديري</span>}
         {node.quantity !== undefined && node.quantity !== '' && node.quantity !== null && (
           <span className="chip">{node.quantity} {node.quantityUnit} لكل وحدة</span>
@@ -144,7 +151,10 @@ const toBody = (nodes) =>
     if (Object.keys(src).length) out.source = src
     if (n.linkedProduct) out.linkedProduct = n.linkedProduct
     if (n.children?.length) out.children = toBody(n.children)
-    else if (END_REASONS[n.endReason]) out.endReason = n.endReason
+    else if (END_REASONS[n.endReason]) {
+      out.endReason = n.endReason
+      if (n.endReason === 'rent' && n.lifeYears !== undefined && n.lifeYears !== null && n.lifeYears !== '') out.lifeYears = Number(n.lifeYears)
+    }
     return out
   })
 
