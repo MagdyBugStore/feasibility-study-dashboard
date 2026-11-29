@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, WEB_URL, round, fmt } from './api'
+import { api, WEB_URL, round, fmt, END_REASONS } from './api'
 
 const empty = { name: '', category: '', unit: '', description: '', status: 'draft', incomplete: false, breakdownDate: '', estimate: true, breakdown: [] }
 const LEVELS = ['مرحلة', 'مجموعة', 'بند دقيق']
@@ -85,6 +85,16 @@ function NodeEditor({ node, path, depth, parentTotal, products, selfId, ops, dra
       </div>
       <div className="tmeta">
         {hasKids && <SumBadge list={kids} />}
+        {!hasKids && (
+          <label className={`reason-pick ${!node.endReason || node.endReason === 'pending' ? 'pending' : ''}`}>
+            نهاية الفرع:
+            <select value={node.endReason || ''} onChange={(e) => set({ endReason: e.target.value || undefined })}>
+              <option value="">لسه محتاج تفصيل (افتراضي)</option>
+              {Object.entries(END_REASONS).filter(([k]) => k !== 'pending').map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+        )}
+        {!hasKids && node.endReason === 'linked' && !node.linkedProduct && <span className="warn">اختار المنتج المربوط من «تفاصيل»</span>}
         {node.estimate && <span className="chip est">تقديري</span>}
         {node.quantity !== undefined && node.quantity !== '' && node.quantity !== null && (
           <span className="chip">{node.quantity} {node.quantityUnit} لكل وحدة</span>
@@ -134,6 +144,7 @@ const toBody = (nodes) =>
     if (Object.keys(src).length) out.source = src
     if (n.linkedProduct) out.linkedProduct = n.linkedProduct
     if (n.children?.length) out.children = toBody(n.children)
+    else if (n.endReason) out.endReason = n.endReason
     return out
   })
 

@@ -24,3 +24,15 @@ export const WEB_URL = import.meta.env.VITE_WEB_URL || 'https://feasibility.zad-
 
 export const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d
 export const fmt = (n) => `${round(n, 2)}%`
+
+export const END_REASONS = {
+  labor: 'أجر عمالة',
+  energy: 'طاقة / وقود',
+  rent: 'إيجار',
+  raw: 'خامة أولية',
+  packaging: 'مستلزم تعبئة',
+  service: 'خدمة خارجية',
+  profit: 'هامش ربح',
+  linked: 'له تفصيل منفصل',
+  pending: 'لسه محتاج تفصيل',
+}
