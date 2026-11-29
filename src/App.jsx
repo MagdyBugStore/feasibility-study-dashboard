@@ -35,6 +35,7 @@ export default function App() {
   const [products, setProducts] = useState([])
   const [selected, setSelected] = useState(null) // product id | 'new' | null
   const [filter, setFilter] = useState('')
+  const [reviewOnly, setReviewOnly] = useState(false)
   const [error, setError] = useState('')
 
   const reload = useCallback(async () => {
@@ -55,7 +56,8 @@ export default function App() {
     if (e.status === 401) { setToken(''); setAuthed(false) }
   }
 
-  const visible = filter ? products.filter((p) => p.category?._id === filter) : products
+  const pending = products.filter((p) => p.reviewStatus === 'pending')
+  const visible = (reviewOnly ? pending : products).filter((p) => !filter || p.category?._id === filter)
 
   return (
     <div className="shell">
@@ -69,6 +71,11 @@ export default function App() {
 
         <div className="rail-head">
           <h2>المنتجات</h2>
+          {pending.length > 0 && (
+            <button className={`btn small review-btn ${reviewOnly ? 'on' : ''}`} onClick={() => setReviewOnly(!reviewOnly)}>
+              {reviewOnly ? 'الكل' : `للمراجعة (${pending.length})`}
+            </button>
+          )}
           <button className="btn small" onClick={() => setSelected('new')}>منتج جديد</button>
         </div>
         <ul className="plist">
@@ -76,7 +83,9 @@ export default function App() {
             <li key={p._id}>
               <button className={selected === p._id ? 'active' : ''} onClick={() => setSelected(p._id)}>
                 <span>{p.name}</span>
-                <small>{p.status === 'published' ? (p.incomplete ? 'غير مكتمل' : 'منشور') : 'مسودة'}</small>
+                <small>
+                  {p.reviewStatus === 'pending' ? 'للمراجعة' : p.status === 'published' ? (p.incomplete ? 'غير مكتمل' : 'منشور') : 'مسودة'}
+                </small>
               </button>
             </li>
           ))}
