@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, WEB_URL, round, fmt, END_REASONS } from './api'
 
-const empty = { name: '', category: '', unit: '', description: '', status: 'draft', incomplete: false, breakdownDate: '', estimate: true, breakdown: [] }
+const empty = { name: '', category: '', unit: '', description: '', status: 'draft', incomplete: false, breakdownDate: '', estimate: true, breakdown: [], suggestions: [] }
 const LEVELS = ['مرحلة', 'مجموعة', 'بند دقيق']
 const levelName = (depth) => LEVELS[Math.min(depth, 2)]
 const newNode = () => ({ name: '', spec: '', percent: '', children: [] })
@@ -183,7 +183,14 @@ export default function ProductEditor({ id, cats, products, onSaved, onDeleted, 
 
   const save = async (status) => {
     setMsg(null)
-    const body = { ...form, status, breakdown: toBody(form.breakdown) }
+    const body = {
+      ...form,
+      status,
+      breakdown: toBody(form.breakdown),
+      suggestions: (form.suggestions || [])
+        .filter((x) => String(x.title || '').trim())
+        .map((x) => ({ title: x.title, ...(x.note ? { note: x.note } : {}), ...(x.linkedProduct ? { linkedProduct: x.linkedProduct } : {}) })),
+    }
     try {
       const saved = await api(id ? `/products/${id}` : '/products', { method: id ? 'PUT' : 'POST', body })
       setMsg({ ok: true, text: status === 'published' ? 'اتنشر المنتج' : 'اتحفظ كمسودة' })
@@ -245,6 +252,28 @@ export default function ProductEditor({ id, cats, products, onSaved, onDeleted, 
           كل مستوى لازم مجموعه 100% من الأب. تقدر تحفظ مسودة وهو مش متزن، لكن النشر محتاج اتزان أو علامة «غير مكتمل».
           البند الدقيق لازم يبقى محدد: «سماد يوريا 46.5% نيتروجين» مش «سماد».
         </p>
+      </section>
+
+      <section className="block">
+        <div className="block-head"><h2>اقتراحات تشوفها (آخر الصفحة)</h2></div>
+        <p className="hint">مواضيع ليها علاقة، تتكتب الأول وتتعمل بحث بعدين. لو الموضوع بقى ليه صفحة، اربطه بيها.</p>
+        <ul className="sugg-edit">
+          {(form.suggestions || []).map((x, i) => {
+            const upd = (patch) => set('suggestions', form.suggestions.map((y, j) => (j === i ? { ...y, ...patch } : y)))
+            return (
+              <li key={i}>
+                <input placeholder="العنوان، مثلًا: استصلاح أرض زراعية" value={x.title || ''} onChange={(e) => upd({ title: e.target.value })} />
+                <input placeholder="سطر شرح قصير" value={x.note || ''} onChange={(e) => upd({ note: e.target.value })} />
+                <select value={x.linkedProduct || ''} onChange={(e) => upd({ linkedProduct: e.target.value || undefined })}>
+                  <option value="">قريبًا (لسه من غير صفحة)</option>
+                  {products.filter((p) => p._id !== id).map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
+                </select>
+                <button className="link danger" onClick={() => set('suggestions', form.suggestions.filter((_, j) => j !== i))}>حذف</button>
+              </li>
+            )
+          })}
+        </ul>
+        <button className="btn small" onClick={() => set('suggestions', [...(form.suggestions || []), { title: '' }])}>+ اقتراح</button>
       </section>
     </div>
   )
