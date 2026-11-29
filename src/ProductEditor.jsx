@@ -270,6 +270,11 @@ export default function ProductEditor({ id, cats, products, onSaved, onDeleted, 
             )}
             <input dir="ltr" placeholder="أو حط رابط صورة https://…" value={form.image || ''} onChange={(e) => set('image', e.target.value)} />
             {form.image && <button className="link danger" onClick={() => set('image', '')}>شيل الصورة (بعد الحفظ)</button>}
+            <div className="credit-row">
+              <input placeholder="صاحب الصورة" value={form.imageCredit?.author || ''} onChange={(e) => set('imageCredit', { ...form.imageCredit, author: e.target.value })} />
+              <input placeholder="الرخصة، مثلًا CC BY-SA 4.0" value={form.imageCredit?.license || ''} onChange={(e) => set('imageCredit', { ...form.imageCredit, license: e.target.value })} />
+              <input dir="ltr" placeholder="رابط مصدر الصورة" value={form.imageCredit?.source || ''} onChange={(e) => set('imageCredit', { ...form.imageCredit, source: e.target.value })} />
+            </div>
           </div>
         </div>
       </div>
