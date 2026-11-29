@@ -111,6 +111,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--product); outlin
 @media (max-width: 820px) { .sugg-edit li { grid-template-columns: 1fr; } }
 .review-btn.on { background: var(--energy); border-color: var(--energy); color: #fff; }
 .review-note { padding: 10px 12px; border: 1px dashed var(--energy); border-radius: 6px; color: var(--ink); background: var(--sheet); }
+.image-field { display: flex; gap: 14px; align-items: flex-start; }
+.image-preview { width: 140px; height: 105px; flex: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; place-items: center; background: var(--sheet); font-size: 13px; }
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.image-controls { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.image-controls .btn { align-self: flex-start; cursor: pointer; }
 .reason-pick { display: inline-flex; align-items: center; gap: 6px; }
 .reason-pick select { width: auto; padding: 1px 6px; font-size: 12px; }
 .reason-pick.pending select { border-style: dashed; color: var(--ink-2); }

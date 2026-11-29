@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, WEB_URL, round, fmt, END_REASONS } from './api'
+import { api, WEB_URL, round, fmt, END_REASONS, imageUrl, uploadImage } from './api'
 
 const empty = { name: '', category: '', unit: '', description: '', status: 'draft', incomplete: false, breakdownDate: '', estimate: true, breakdown: [], suggestions: [] }
 const LEVELS = ['مرحلة', 'مجموعة', 'بند دقيق']
@@ -238,6 +238,40 @@ export default function ProductEditor({ id, cats, products, onSaved, onDeleted, 
         <label className="check"><input type="checkbox" checked={!!form.incomplete} onChange={(e) => set('incomplete', e.target.checked)} /> غير مكتمل (يتنشر حتى لو مش متزن)</label>
         <label className="check"><input type="checkbox" checked={!!form.estimate} onChange={(e) => set('estimate', e.target.checked)} /> النسب تقديرية (افتراضي لكل البنود)</label>
         <label className="wide">الوصف<textarea rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
+        <div className="wide image-field">
+          <div className="image-preview">{form.image ? <img src={imageUrl(form.image)} alt="" /> : <span className="muted">مفيش صورة</span>}</div>
+          <div className="image-controls">
+            <b>صورة المنتج</b>
+            {id ? (
+              <label className="btn small">
+                رفع صورة
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0]
+                    e.target.value = ''
+                    if (!f) return
+                    setMsg({ ok: true, text: 'بنرفع الصورة…' })
+                    try {
+                      const image = await uploadImage(id, f)
+                      set('image', image)
+                      setMsg({ ok: true, text: 'الصورة اترفعت' })
+                    } catch (err) {
+                      setMsg({ ok: false, text: err.message })
+                      onAuthError(err)
+                    }
+                  }}
+                />
+              </label>
+            ) : (
+              <span className="muted">احفظ المنتج الأول علشان ترفع صورة</span>
+            )}
+            <input dir="ltr" placeholder="أو حط رابط صورة https://…" value={form.image || ''} onChange={(e) => set('image', e.target.value)} />
+            {form.image && <button className="link danger" onClick={() => set('image', '')}>شيل الصورة (بعد الحفظ)</button>}
+          </div>
+        </div>
       </div>
 
       <section className="block">
